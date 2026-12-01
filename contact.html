@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Summit Roofing</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6f8;
+    color: #172235;
+}
+
+header {
+    background: #101d30;
+    color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.menu-button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 10;
+    transition: .3s;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 280px;
+    height: 100%;
+    padding: 30px;
+    background: #101d30;
+    z-index: 11;
+    transition: .3s;
+}
+
+.side-menu.active { right: 0; }
+
+.side-menu a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    font-size: 19px;
+    padding: 18px 0;
+    border-bottom: 1px solid #344256;
+}
+
+.close-button {
+    display: block;
+    margin: 0 0 40px auto;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.hero {
+    background: #172a43;
+    color: white;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+.contact-container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 65px 25px;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 45px;
+}
+
+.contact-info h2, .contact-form h2 {
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    color: #596579;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.contact-form {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.06);
+}
+
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 16px;
+    border: 1px solid #d5d9e0;
+    border-radius: 4px;
+    font: inherit;
+}
+
+textarea {
+    height: 130px;
+    resize: vertical;
+}
+
+.submit-button {
+    background: #d5a441;
+    color: #101d30;
+    border: none;
+    padding: 15px 25px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.form-note {
+    color: #667085;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+footer {
+    background: #101d30;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width: 750px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">SUMMIT ROOFING</a>
+    <button class="menu-button" onclick="openMenu()">☰</button>
+</header>
+
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<aside class="side-menu" id="sideMenu">
+    <button class="close-button" onclick="closeMenu()">×</button>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+</aside>
+
+<section class="hero">
+    <h1>Contact Us</h1>
+    <p>Have a roofing question? We'd love to hear from you.</p>
+</section>
+
+<section class="contact-container">
+
+    <div class="contact-info">
+        <h2>Get In Touch</h2>
+        <p>Reach out to learn more about roofing services or request information about your project.</p>
+
+        <p><strong>Phone:</strong><br> Add business phone number</p>
+        <p><strong>Email:</strong><br> Add business email</p>
+        <p><strong>Location:</strong><br> Add business location</p>
+    </div>
+
+    <div class="contact-form">
+        <h2>Send Us A Message</h2>
+
+      <form action="https://formsubmit.co/Jamescboii@outlook.com" method="POST"> 
+<input type="hidden" name="_subject" value="New Roofing Website Inquiry">
+<input type="hidden" name="_captcha" value="true">         <input type="text" name="name" placeholder="Your Name" required> <input type="hidden" name="_subject" value="New Roofing Website Inquiry">
+<input type="hidden" name="_captcha" value="true">
+           <input type="email" name="email" placeholder="Your Email" required>          <input type="tel" name="phone" placeholder="Your Phone Number">            <textarea name="message" placeholder="How can we help you?" required></textarea>            <button class="submit-button" type="submit">Send Message</button>
+<form action="https://formsubmit.co/Jamescboii@outlook.com" method="POST">
+        </form>
+
+          </div>
+
+</section>
+
+<footer>
+    © 2026 Summit Roofing. All rights reserved.
+</footer>
+
+<script>
+function openMenu() {
+    document.getElementById("sideMenu").classList.add("active");
+    document.getElementById("overlay").classList.add("active");
+}
+
+function closeMenu() {
+    document.getElementById("sideMenu").classList.remove("active");
+    document.getElementById("overlay").classList.remove("active");
+}
+</script>
+
+</body>
+</html>

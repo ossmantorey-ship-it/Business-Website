@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Summit Roofing</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: Arial, sans-serif;
+    color: #172235;
+    background: #f5f6f8;
+}
+
+header {
+    background: #101d30;
+    color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.menu-button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 10;
+    transition: .3s;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 280px;
+    height: 100%;
+    padding: 30px;
+    background: #101d30;
+    z-index: 11;
+    transition: .3s;
+}
+
+.side-menu.active { right: 0; }
+
+.side-menu a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    font-size: 19px;
+    padding: 18px 0;
+    border-bottom: 1px solid #344256;
+}
+
+.close-button {
+    display: block;
+    margin: 0 0 40px auto;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.hero {
+    background: #172a43;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+.content {
+    max-width: 1000px;
+    margin: auto;
+    padding: 65px 25px;
+}
+
+.content h2 {
+    margin: 30px 0 12px;
+    font-size: 28px;
+}
+
+.content p {
+    color: #596579;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 22px;
+    background: #d5a441;
+    color: #101d30;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+footer {
+    background: #101d30;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width: 750px) {
+    .hero h1 { font-size: 36px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">SUMMIT ROOFING</a>
+    <button class="menu-button" onclick="openMenu()">☰</button>
+</header>
+
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<aside class="side-menu" id="sideMenu">
+    <button class="close-button" onclick="closeMenu()">×</button>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+</aside>
+<section class="hero">
+    <h1>About Summit Roofing</h1>
+    <p>Protecting homes, strengthening communities, and helping property owners feel confident about their roofs.</p>
+</section>
+
+<section class="content">
+    <h2>Who We Are</h2>
+    <p>Summit Roofing is a roofing company concept focused on dependable roofing solutions, quality workmanship, and customer care.</p>
+
+    <h2>Our Mission</h2>
+    <p>Our mission is to help property owners protect what matters most through thoughtful roofing solutions and clear communication.</p>
+
+    <h2>Why Choose Us?</h2>
+    <p>We believe every roofing project deserves attention to detail, honest communication, and a commitment to doing the job right.</p>
+
+    <a href="index.html" class="back-link">Back to Home</a>
+</section>
+
+<footer>
+    © 2026 Summit Roofing. All rights reserved.
+</footer>
+
+<script>
+function openMenu() {
+    document.getElementById("sideMenu").classList.add("active");
+    document.getElementById("overlay").classList.add("active");
+}
+function closeMenu() {
+    document.getElementById("sideMenu").classList.remove("active");
+    document.getElementById("overlay").classList.remove("active");
+}
+</script>
+
+</body>
+</html>
